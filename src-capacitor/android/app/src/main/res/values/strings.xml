@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">youtube-test-kd</string>
+    <string name="title_activity_main">youtube-test-kd</string>
+    <string name="package_name">com.pramith.youtubetest</string>
+    <string name="custom_url_scheme">com.pramith.youtubetest</string>
+</resources>

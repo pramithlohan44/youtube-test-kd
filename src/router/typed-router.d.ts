@@ -13,18 +13,18 @@ import type {
   ParamValueOneOrMore,
   ParamValueZeroOrMore,
   ParamValueZeroOrOne,
-} from 'vue-router'
+} from 'vue-router';
 import type {
   _ExtractParamParserType,
   _ExtractQueryParserParams,
   _ExtractQueryParserParamsRaw,
-} from 'vue-router/experimental'
+} from 'vue-router/experimental';
 
 declare module 'vue-router' {
   interface TypesConfig {
-    _ParamParsers: {}
-    RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap
-    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap
+    _ParamParsers: {};
+    RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap;
+    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap;
   }
 }
 
@@ -38,44 +38,43 @@ declare module 'vue-router/auto-routes' {
       '/',
       Record<never, never>,
       Record<never, never>,
-      | '//(index)'
-      | '//second'
-    >,
+      '//(index)' | '//second'
+    >;
     '//(index)': RouteRecordInfo<
       '//(index)',
       '/',
       Record<never, never>,
       Record<never, never>,
-      | never
-    >,
+      never
+    >;
     '//second': RouteRecordInfo<
       '//second',
       '/second',
       Record<never, never>,
       Record<never, never>,
-      | never
-    >,
+      never
+    >;
     '/[...path]': RouteRecordInfo<
       '/[...path]',
       '/:path(.*)',
       { path: ParamValue<true> },
       { path: ParamValue<false> },
-      | never
-    >,
+      never
+    >;
     '/about': RouteRecordInfo<
       '/about',
       '/about',
       Record<never, never>,
       Record<never, never>,
-      | never
-    >,
+      never
+    >;
     '/contact': RouteRecordInfo<
       '/contact',
       '/contact',
       Record<never, never>,
       Record<never, never>,
-      | never
-    >,
+      never
+    >;
   }
 
   /**
@@ -90,55 +89,35 @@ declare module 'vue-router/auto-routes' {
    */
   export interface _RouteFileInfoMap {
     'src/pages/index.vue': {
-      routes:
-        | '/'
-        | '//(index)'
-        | '//second'
-      views:
-        | 'default'
-      pathParamNames:
-        | never
-    }
+      routes: '/' | '//(index)' | '//second';
+      views: 'default';
+      pathParamNames: never;
+    };
     'src/pages/index/(index).vue': {
-      routes:
-        | '//(index)'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
+      routes: '//(index)';
+      views: never;
+      pathParamNames: never;
+    };
     'src/pages/index/second.vue': {
-      routes:
-        | '//second'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
+      routes: '//second';
+      views: never;
+      pathParamNames: never;
+    };
     'src/pages/[...path].vue': {
-      routes:
-        | '/[...path]'
-      views:
-        | never
-      pathParamNames:
-        | 'path'
-    }
+      routes: '/[...path]';
+      views: never;
+      pathParamNames: 'path';
+    };
     'src/pages/about.vue': {
-      routes:
-        | '/about'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
+      routes: '/about';
+      views: never;
+      pathParamNames: never;
+    };
     'src/pages/contact.vue': {
-      routes:
-        | '/contact'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
+      routes: '/contact';
+      views: never;
+      pathParamNames: never;
+    };
   }
 
   /**
@@ -148,9 +127,7 @@ declare module 'vue-router/auto-routes' {
    * @internal
    */
   export type _RouteNamesForFilePath<FilePath extends string> =
-    _RouteFileInfoMap extends Record<FilePath, infer Info>
-      ? Info['routes']
-      : keyof RouteNamedMap
+    _RouteFileInfoMap extends Record<FilePath, infer Info> ? Info['routes'] : keyof RouteNamedMap;
 }
 
-export {}
+export {};
